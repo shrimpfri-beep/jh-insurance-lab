@@ -1,0 +1,37 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "jh-insurance-lab",
+  "main": "src/index.js",
+  "compatibility_date": "2025-09-01",
+
+  // 화면 파일(public/)은 그대로 내보내고, /api/* 만 Worker 코드가 처리
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+
+  // 신청 데이터 저장소 (이미 만들어 둔 DB)
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "jh-insurance-lab-db",
+      "database_id": "5c24670b-baee-40d6-8a6c-66eb893b7a25"
+    }
+  ],
+
+  // 메일 발송 (Cloudflare Email Service)
+  "send_email": [{ "name": "EMAIL" }],
+
+  "vars": {
+    // ↓ 신청 알림을 받을 메일 주소 (Cloudflare에서 '인증된 수신 주소'로 등록해야 무료 플랜에서 받을 수 있어요)
+    "NOTIFY_TO": "jh_partner@naver.com",
+    // ↓ 보내는 주소. 도메인 부분은 Email Sending에 등록한 내 도메인이어야 해요
+    "MAIL_FROM": "lab@shestolesecond.com"
+  },
+
+  // 매일 03:00 KST(= 18:00 UTC) 보유기간 지난 신청 자동 파기
+  "triggers": { "crons": ["0 18 * * *"] },
+
+  "observability": { "enabled": true }
+}

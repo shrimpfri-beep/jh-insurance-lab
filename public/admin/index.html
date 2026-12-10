@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>관리자 · JH파트너 보험연구소</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--blue:#3182F6;--blue-d:#1B64DA;--blue-l:#E8F3FF;--g900:#191F28;--g800:#333D4B;--g700:#4E5968;--g600:#6B7684;--g500:#8B95A1;--g400:#B0B8C1;--g300:#D1D6DB;--g200:#E5E8EB;--g100:#F2F4F6;--g50:#F9FAFB;--red:#F04452;--orange:#FE9800;--green:#03B26C}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:var(--g100);color:var(--g900);letter-spacing:-.01em;-webkit-font-smoothing:antialiased;word-break:keep-all}
+button,input,select,textarea{font:inherit;color:inherit}
+.num{font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;cursor:pointer;font-weight:600;border-radius:12px;text-decoration:none;padding:11px 18px;font-size:15px;transition:background .15s,transform .1s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.5;cursor:default}
+.b-blue{background:var(--blue);color:#fff}.b-blue:hover{background:var(--blue-d)}
+.b-grey{background:var(--g100);color:var(--g800)}.b-grey:hover{background:var(--g200)}
+.b-red{background:#FFEEEE;color:#D22030}.b-red:hover{background:#FFDCDC}
+.b-white{background:#fff;color:var(--g800)}.b-white:hover{background:var(--g50)}
+
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.lbox{background:#fff;border-radius:28px;padding:44px 36px;width:100%;max-width:400px}
+.mark{width:40px;height:40px;border-radius:12px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;margin-bottom:24px}
+.lbox h1{font-size:26px;font-weight:700;letter-spacing:-.03em;line-height:1.35}
+.lbox p{color:var(--g600);margin:8px 0 28px}
+.in{width:100%;background:var(--g100);border:2px solid transparent;border-radius:12px;padding:14px 16px;font-size:17px;outline:none}
+.in:focus{border-color:var(--blue);background:#fff}
+.lbox .btn{width:100%;margin-top:12px;padding:16px;font-size:17px}
+.err{color:#D22030;font-size:14px;font-weight:600;margin-top:12px;min-height:20px}
+
+/* app */
+#app{display:none}
+header{background:#fff;position:sticky;top:0;z-index:10;box-shadow:0 1px 0 var(--g200)}
+.hw{max-width:1200px;margin:0 auto;padding:0 20px;height:60px;display:flex;align-items:center;gap:12px}
+.hw .mark{width:30px;height:30px;border-radius:9px;font-size:12px;margin:0}
+.hw b{font-size:17px}
+.hw .sp{flex:1}
+main{max-width:1200px;margin:0 auto;padding:28px 20px 80px}
+h2{font-size:24px;font-weight:700;letter-spacing:-.03em;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:24px}
+.st{background:#fff;border-radius:18px;padding:18px 20px}
+.st .l{font-size:14px;color:var(--g600);font-weight:500}
+.st .v{font-size:28px;font-weight:700;letter-spacing:-.03em;margin-top:2px}
+.st.warn .v{color:var(--red)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.seg{display:inline-flex;background:var(--g200);border-radius:12px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:8px 14px;border-radius:9px;font-size:14px;font-weight:600;color:var(--g600);cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:var(--g900);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.seg .c{color:var(--g500);font-weight:500;margin-left:3px}
+.search{flex:1;min-width:200px;background:#fff;border:2px solid transparent;border-radius:12px;padding:10px 14px;font-size:15px;outline:none}
+.search:focus{border-color:var(--blue)}
+.list{background:#fff;border-radius:20px;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-size:13px;color:var(--g500);font-weight:600;text-align:left;padding:14px 16px;background:var(--g50)}
+td{padding:14px 16px;border-top:1px solid var(--g100);vertical-align:middle}
+tr.row{cursor:pointer}
+tr.row:hover td{background:var(--g50)}
+.nm{font-weight:700}
+.sub{font-size:13px;color:var(--g500)}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:7px;white-space:nowrap}
+.s-신규{background:var(--blue-l);color:var(--blue-d)}
+.s-연락중{background:#FFF3E0;color:#C77700}
+.s-상담완료{background:#E5F8EF;color:#03875A}
+.s-보류{background:var(--g100);color:var(--g600)}
+.nomail{background:#FFEEEE;color:#D22030}
+.empty{padding:60px 20px;text-align:center;color:var(--g500)}
+.foot{font-size:13px;color:var(--g500);margin-top:16px;line-height:1.7}
+
+/* drawer */
+.dim{position:fixed;inset:0;background:rgba(0,19,43,.45);z-index:30;opacity:0;pointer-events:none;transition:opacity .2s}
+.dim.on{opacity:1;pointer-events:auto}
+.drw{position:fixed;top:0;right:0;bottom:0;width:min(480px,100%);background:#fff;z-index:31;transform:translateX(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.drw.on{transform:none}
+.dh{padding:22px 24px 8px;display:flex;align-items:flex-start;gap:12px}
+.dh h3{font-size:24px;font-weight:700;letter-spacing:-.03em;flex:1}
+.dh .sub{margin-top:4px}
+.db{padding:12px 24px 24px;overflow:auto;flex:1}
+.kv{background:var(--g50);border-radius:16px;padding:6px 18px;margin-bottom:20px}
+.kv div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;font-size:15px}
+.kv div+div{border-top:1px solid var(--g200)}
+.kv span:first-child{color:var(--g600)}
+.kv span:last-child{font-weight:600;text-align:right}
+.kv a{color:var(--blue)}
+.lb{font-size:14px;font-weight:600;color:var(--g700);margin:4px 0 8px;display:block}
+textarea{width:100%;min-height:110px;background:var(--g100);border:2px solid transparent;border-radius:12px;padding:12px 14px;font-size:15px;outline:none;resize:vertical;margin-bottom:18px}
+textarea:focus{border-color:var(--blue);background:#fff}
+.df{padding:16px 24px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--g100);display:flex;gap:8px}
+.df .b-blue{flex:1}
+.danger{margin-top:8px;padding:18px;border-radius:16px;background:#FFF8F8}
+.danger p{font-size:13.5px;color:var(--g600);margin:6px 0 12px;line-height:1.6}
+.danger select{background:#fff;border:1px solid var(--g300);border-radius:10px;padding:9px 12px;font-size:14px;margin-right:6px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--g900);color:#fff;padding:13px 20px;border-radius:14px;font-size:15px;font-weight:600;opacity:0;transition:all .25s;z-index:50;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:820px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .st:first-child{grid-column:1/-1}
+  th.hm,td.hm{display:none}
+  .hw .hide-m{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- 로그인 -->
+<section id="login">
+  <form class="lbox" id="lf">
+    <div class="mark">JH</div>
+    <h1>보험연구소<br>관리자 로그인</h1>
+    <p>상담 신청 내역을 확인하고 관리해요.</p>
+    <label for="pw" style="position:absolute;left:-9999px">비밀번호</label>
+    <input class="in" id="pw" type="password" placeholder="비밀번호" autocomplete="current-password" required>
+    <button class="btn b-blue" type="submit">로그인</button>
+    <div class="err" id="lerr" aria-live="polite"></div>
+  </form>
+</section>
+
+<!-- 관리 화면 -->
+<div id="app">
+  <header><div class="hw">
+    <div class="mark">JH</div><b>신청 관리</b><span class="sp"></span>
+    <a class="btn b-grey hide-m" href="/" target="_blank">사이트 보기</a>
+    <a class="btn b-grey" href="/api/admin/export" id="csv">CSV 받기</a>
+    <button class="btn b-grey" id="logout">로그아웃</button>
+  </div></header>
+  <main>
+    <h2>상담 신청</h2>
+    <div class="stats" id="stats"></div>
+    <div class="bar">
+      <div class="seg" id="filters"></div>
+      <input class="search" id="q" type="search" placeholder="이름·연락처·메모 검색">
+    </div>
+    <div class="list" id="list"></div>
+    <p class="foot">· 상담완료 후 1년, 그 외 상태는 신청 후 1년이 지나면 자동 파기돼요 (매일 새벽 3시).<br>· 파기하면 복구할 수 없고, 개인정보 없이 파기 기록(번호·일시·사유)만 남아요.<br>· CSV에는 개인정보가 들어 있어요. 다 쓴 파일은 바로 지워 주세요.</p>
+  </main>
+</div>
+
+<div class="dim" id="dim"></div>
+<aside class="drw" id="drw" aria-label="신청 상세">
+  <div class="dh"><div style="flex:1"><h3 id="dName"></h3><div class="sub" id="dSub"></div></div><button class="btn b-grey" id="dClose" aria-label="닫기">닫기</button></div>
+  <div class="db">
+    <div class="kv" id="dKv"></div>
+    <span class="lb">상태</span>
+    <div class="seg" id="dStatus" style="margin-bottom:18px"></div>
+    <label class="lb" for="dMemo">메모</label>
+    <textarea id="dMemo" placeholder="통화 내용, 다음 연락 일정 등"></textarea>
+    <button class="btn b-white" id="dResend" style="box-shadow:inset 0 0 0 1px var(--g300);width:100%;margin-bottom:12px">알림 메일 다시 보내기</button>
+    <div class="danger">
+      <b style="font-size:15px">개인정보 파기</b>
+      <p>고객이 동의를 철회했거나 더 보관할 필요가 없을 때 사용해요. 파기한 정보는 되살릴 수 없어요.</p>
+      <select id="dReason"><option value="동의철회">사유: 동의 철회</option><option value="관리자삭제">사유: 관리자 삭제</option></select>
+      <button class="btn b-red" id="dDestroy">파기하기</button>
+    </div>
+  </div>
+  <div class="df"><button class="btn b-blue" id="dSave">저장</button></div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
+const STATUSES=['신규','연락중','상담완료','보류'];
+let items=[], filter='', cur=null, curStatus='';
+
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200);}
+const kst=iso=>{const d=new Date(new Date(iso).getTime()+9*3600e3);return d.toISOString().slice(0,16).replace('T',' ');};
+async function call(path,body){
+  const r=await fetch(path,body?{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'jh-admin'},body:JSON.stringify(body)}:{});
+  const j=await r.json().catch(()=>({}));
+  if(r.status===401){showLogin();throw new Error('로그인이 필요해요.');}
+  if(!r.ok||!j.ok)throw new Error(j.error||'요청에 실패했어요.');
+  return j;
+}
+function showLogin(){$('#app').style.display='none';$('#login').style.display='grid';$('#pw').focus();}
+function showApp(){$('#login').style.display='none';$('#app').style.display='block';load();}
+
+$('#lf').addEventListener('submit',async e=>{
+  e.preventDefault();$('#lerr').textContent='';
+  const r=await fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('#pw').value})});
+  const j=await r.json().catch(()=>({}));
+  if(j.ok){$('#pw').value='';showApp();}else $('#lerr').textContent=j.error||'로그인하지 못했어요.';
+});
+$('#logout').addEventListener('click',async()=>{await fetch('/api/admin/logout',{method:'POST'});showLogin();});
+
+let qTimer;
+$('#q').addEventListener('input',()=>{clearTimeout(qTimer);qTimer=setTimeout(load,250);});
+
+async function load(){
+  const p=new URLSearchParams();if(filter)p.set('status',filter);const q=$('#q').value.trim();if(q)p.set('q',q);
+  let j;try{j=await call('/api/admin/list?'+p);}catch(e){if(e.message!=='로그인이 필요해요.')toast(e.message);return;}
+  items=j.items;renderStats(j.stats);renderFilters(j.stats.byStatus);renderList();
+}
+function renderStats(s){
+  const b=s.byStatus,total=STATUSES.reduce((n,k)=>n+(b[k]||0),0);
+  const box=$('#stats');box.replaceChildren();
+  [['오늘 신청',s.today],['새로 들어온 신청',b['신규']||0],['연락 중',b['연락중']||0],['전체 보관 중',total],['메일 미발송',s.unsent,s.unsent>0]].forEach(([l,v,w])=>{
+    const d=el('div','st'+(w?' warn':''));d.append(el('div','l',l),el('div','v num',v+'건'));box.append(d);
+  });
+}
+function renderFilters(b){
+  const box=$('#filters');box.replaceChildren();
+  [['',  '전체',STATUSES.reduce((n,k)=>n+(b[k]||0),0)],...STATUSES.map(s=>[s,s,b[s]||0])].forEach(([v,l,n])=>{
+    const bt=el('button',null,l);bt.type='button';bt.setAttribute('aria-pressed',String(filter===v));bt.append(el('span','c num',n));
+    bt.onclick=()=>{filter=v;load();};box.append(bt);
+  });
+}
+function renderList(){
+  const box=$('#list');box.replaceChildren();
+  if(!items.length){box.append(el('div','empty',$('#q').value||filter?'조건에 맞는 신청이 없어요.':'아직 들어온 신청이 없어요.'));return;}
+  const t=el('table');const th=el('thead');const hr=el('tr');
+  [['번호'],['신청자'],['연락처'],['지역','hm'],['관심 분야','hm'],['연락 방법','hm'],['신청 시각','hm'],['상태']].forEach(([h,c])=>hr.append(el('th',c||null,h)));
+  th.append(hr);t.append(th);const tb=el('tbody');
+  items.forEach(a=>{
+    const tr=el('tr','row');tr.tabIndex=0;
+    const who=el('td');who.append(el('div','nm',a.name),el('div','sub num',a.birth_year+'년생'));
+    const st=el('td');st.append(el('span','tag s-'+a.status,a.status));if(!a.email_sent){st.append(' ');st.append(el('span','tag nomail','메일X'));}
+    tr.append(el('td','num sub','#'+a.id),who,el('td','num',a.phone),el('td','hm',a.region),el('td','hm sub',JSON.parse(a.topics||'[]').join(', ')),el('td','hm',a.contact),el('td','hm num sub',kst(a.created_at)),st);
+    tr.onclick=()=>openD(a);tr.onkeydown=e=>{if(e.key==='Enter')openD(a);};
+    tb.append(tr);
+  });
+  t.append(tb);box.append(t);
+}
+
+function openD(a){
+  cur=a;curStatus=a.status;
+  $('#dName').textContent=a.name+' 님';
+  $('#dSub').textContent='#'+a.id+' · '+kst(a.created_at)+' 신청';
+  const kv=$('#dKv');kv.replaceChildren();
+  const tel=el('a',null,a.phone);tel.href='tel:'+a.phone.replace(/-/g,'');
+  [['연락처',tel],['출생연도',a.birth_year+'년'],['거주 지역',a.region],['관심 분야',JSON.parse(a.topics||'[]').join(', ')||'-'],['연락 방법',a.contact],
+   ['필수 동의','동의 · '+kst(a.consent_at)],['안내 수신(선택)',a.consent_marketing?'동의':'미동의'],['동의 문구 버전',a.consent_version],
+   ['알림 메일',a.email_sent?'발송됨':'미발송'],['상담완료 시각',a.closed_at?kst(a.closed_at):'-']].forEach(([k,v])=>{
+    const d=el('div');const vs=el('span');typeof v==='string'?vs.textContent=v:vs.append(v);d.append(el('span',null,k),vs);kv.append(d);
+  });
+  renderDStatus();
+  $('#dMemo').value=a.memo||'';
+  $('#dim').classList.add('on');$('#drw').classList.add('on');
+}
+function renderDStatus(){
+  const box=$('#dStatus');box.replaceChildren();
+  STATUSES.forEach(s=>{const b=el('button',null,s);b.type='button';b.setAttribute('aria-pressed',String(curStatus===s));b.onclick=()=>{curStatus=s;renderDStatus();};box.append(b);});
+}
+function closeD(){$('#dim').classList.remove('on');$('#drw').classList.remove('on');cur=null;}
+$('#dClose').onclick=closeD;$('#dim').onclick=closeD;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)closeD();});
+
+$('#dSave').onclick=async()=>{
+  try{await call('/api/admin/update',{id:cur.id,status:curStatus,memo:$('#dMemo').value});toast('저장했어요');closeD();load();}catch(e){toast(e.message);}
+};
+$('#dResend').onclick=async()=>{
+  const b=$('#dResend');b.disabled=true;
+  try{await call('/api/admin/resend',{id:cur.id});toast('메일을 보냈어요');load();}catch(e){toast(e.message);}finally{b.disabled=false;}
+};
+$('#dDestroy').onclick=async()=>{
+  if(!confirm(cur.name+' 님의 신청 정보를 파기할까요?\n파기하면 되살릴 수 없어요.'))return;
+  try{await call('/api/admin/destroy',{id:cur.id,reason:$('#dReason').value});toast('파기했어요');closeD();load();}catch(e){toast(e.message);}
+};
+
+// 시작: 로그인 상태 확인
+fetch('/api/admin/me').then(r=>r.ok?showApp():showLogin()).catch(showLogin);
+</script>
+</body>
+</html>
