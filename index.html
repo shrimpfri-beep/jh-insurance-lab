@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>JH파트너 보험연구소</title>
+<meta name="description" content="가입 권유보다 먼저, 내 보험부터 정리해요. 흩어진 보험을 담보별로 모아 한 화면에서 보여드리는 무료 보장분석.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --blue:#3182F6; --blue-d:#1B64DA; --blue-l:#E8F3FF; --blue-50:#F2F8FF;
+  --g900:#191F28; --g800:#333D4B; --g700:#4E5968; --g600:#6B7684; --g500:#8B95A1;
+  --g400:#B0B8C1; --g300:#D1D6DB; --g200:#E5E8EB; --g100:#F2F4F6; --g50:#F9FAFB;
+  --ok:#3182F6; --warn:#FE9800; --bad:#F04452; --green:#03B26C;
+  --r-s:12px; --r-m:16px; --r-l:24px; --r-xl:32px;
+  --wrap:1080px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--g900);background:#fff;line-height:1.6;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+img{max-width:100%;display:block}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.sr{position:absolute;left:-9999px}
+
+/* ===== test bar ===== */
+.testbar{background:var(--g900);color:#fff;font-size:13px;text-align:center;padding:8px 16px;font-weight:500}
+.testbar b{color:#8EC5FF;font-weight:600}
+
+/* ===== header ===== */
+.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);transition:box-shadow .2s}
+.top.scrolled{box-shadow:0 1px 0 var(--g200)}
+.top .wrap{display:flex;align-items:center;height:64px;gap:32px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:-.02em}
+.mark{width:30px;height:30px;border-radius:9px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800;letter-spacing:-.04em}
+.menu{display:flex;gap:4px;margin-left:8px}
+.menu a{font-size:15px;color:var(--g700);font-weight:500;padding:8px 12px;border-radius:10px;transition:background .15s,color .15s}
+.menu a:hover{background:var(--g100);color:var(--g900)}
+.top .btn{margin-left:auto}
+
+/* ===== buttons ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;cursor:pointer;font-weight:600;border-radius:var(--r-s);transition:background .15s,transform .1s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn-s{font-size:14px;padding:9px 16px;border-radius:10px}
+.btn-l{font-size:17px;padding:16px 28px;border-radius:var(--r-m)}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-blue:hover{background:var(--blue-d)}
+.btn-tint{background:var(--blue-l);color:var(--blue-d)}
+.btn-tint:hover{background:#D6E9FF}
+.btn-grey{background:var(--g100);color:var(--g800)}
+.btn-grey:hover{background:var(--g200)}
+.btn-white{background:#fff;color:var(--g900)}
+.btn-white:hover{background:var(--g100)}
+
+/* ===== reveal ===== */
+.rv{opacity:0;transform:translateY(32px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* ===== type ===== */
+.kicker{display:inline-block;font-size:17px;font-weight:700;color:var(--blue);margin-bottom:16px}
+.h-xl{font-size:clamp(38px,6.4vw,68px);line-height:1.22;font-weight:700;letter-spacing:-.035em}
+.h-l{font-size:clamp(30px,4.6vw,50px);line-height:1.28;font-weight:700;letter-spacing:-.03em}
+.h-m{font-size:clamp(22px,2.6vw,28px);line-height:1.36;font-weight:700;letter-spacing:-.025em}
+.lead{font-size:clamp(17px,1.8vw,21px);color:var(--g600);line-height:1.62;font-weight:500}
+.blue{color:var(--blue)}
+section{padding:140px 0}
+.sec-head{text-align:center;max-width:760px;margin:0 auto 72px}
+.sec-head .lead{margin-top:20px}
+.bg-g{background:var(--g50)}
+
+/* ===== hero ===== */
+.hero{padding:120px 0 0;text-align:center;overflow:hidden}
+.hero .badge{display:inline-flex;align-items:center;gap:8px;background:var(--blue-l);color:var(--blue-d);font-weight:600;font-size:15px;padding:8px 16px;border-radius:999px;margin-bottom:28px}
+.hero .badge i{width:6px;height:6px;border-radius:50%;background:var(--blue);display:block}
+.hero .lead{max-width:600px;margin:28px auto 0}
+.hero .btns{display:flex;gap:10px;justify-content:center;margin-top:40px;flex-wrap:wrap}
+
+/* phone mockup */
+.stage{position:relative;margin:88px auto 0;max-width:880px;height:560px}
+.stage::before{content:"";position:absolute;left:50%;bottom:-180px;width:900px;height:600px;transform:translateX(-50%);background:radial-gradient(closest-side,#DCEBFF,rgba(220,235,255,0));z-index:0}
+.phone{position:relative;z-index:2;width:320px;margin:0 auto;background:#fff;border-radius:44px;padding:14px;box-shadow:0 40px 80px -20px rgba(2,32,71,.25),0 0 0 1px var(--g200)}
+.screen{background:var(--g50);border-radius:32px;padding:22px 16px 28px;text-align:left;height:600px;overflow:hidden}
+.screen .bar-top{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--g800);padding:0 8px 18px}
+.screen .ttl{font-size:21px;font-weight:700;letter-spacing:-.03em;line-height:1.35;padding:0 6px 16px}
+.mcard{background:#fff;border-radius:20px;padding:18px;margin-bottom:10px}
+.mcard .l{font-size:13px;color:var(--g600);font-weight:500}
+.mcard .v{font-size:24px;font-weight:700;letter-spacing:-.03em;margin-top:2px}
+.mrow{display:flex;justify-content:space-between;align-items:center;padding:9px 0;font-size:14px;font-weight:600;color:var(--g800)}
+.mrow + .mrow{border-top:1px solid var(--g100)}
+.mtrack{height:6px;background:var(--g100);border-radius:9px;margin-top:6px;overflow:hidden}
+.mtrack i{display:block;height:100%;border-radius:9px;width:0;transition:width 1.4s var(--ease) .5s}
+.stage.in .mtrack i{width:var(--w)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px}
+.t-ok{background:var(--blue-l);color:var(--blue-d)}
+.t-mid{background:#FFF3E0;color:#C77700}
+.t-low{background:#FFEEEE;color:#D22030}
+.float{position:absolute;z-index:3;background:#fff;border-radius:20px;padding:16px 20px;box-shadow:0 20px 40px -12px rgba(2,32,71,.18);text-align:left;font-size:14px;font-weight:600;color:var(--g800)}
+.float .s{display:block;font-size:12px;color:var(--g500);font-weight:500;margin-bottom:2px}
+.float.f1{left:20px;top:120px}
+.float.f2{right:10px;top:260px}
+.float b{font-size:20px;letter-spacing:-.02em}
+.float .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+
+/* ===== promise ===== */
+.promise{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pcard{background:var(--g50);border-radius:var(--r-l);padding:36px 32px 40px}
+.ico{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;margin-bottom:28px}
+.ico svg{width:28px;height:28px}
+.ico.b{background:var(--blue-l);color:var(--blue)}
+.ico.gr{background:#E5F8EF;color:var(--green)}
+.ico.o{background:#FFF3E0;color:var(--warn)}
+.pcard h3{font-size:22px;font-weight:700;letter-spacing:-.025em;line-height:1.4}
+.pcard p{margin-top:10px;color:var(--g600);font-size:16px}
+
+/* ===== steps ===== */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.step{background:#fff;border-radius:var(--r-l);padding:32px 28px 36px;position:relative}
+.step .n{font-size:15px;font-weight:700;color:var(--blue)}
+.step .who{display:inline-block;margin-left:8px;font-size:13px;font-weight:600;color:var(--g600);background:var(--g100);padding:2px 8px;border-radius:6px;vertical-align:1px}
+.step .who.me{background:var(--blue-l);color:var(--blue-d)}
+.step h3{font-size:21px;font-weight:700;letter-spacing:-.025em;margin:20px 0 10px;line-height:1.4}
+.step p{color:var(--g600);font-size:15.5px}
+
+/* ===== big stat band ===== */
+.stat{padding:160px 0;text-align:center}
+.stat .big{font-size:clamp(72px,13vw,160px);font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--blue)}
+.stat .big small{font-size:.42em;letter-spacing:-.03em;color:var(--g900);margin-left:4px}
+.stat .h-l{margin-top:24px}
+
+/* ===== checks ===== */
+.checks{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.chk{background:#fff;border-radius:20px;padding:28px 24px;transition:transform .25s var(--ease),box-shadow .25s}
+.chk:hover{transform:translateY(-4px);box-shadow:0 16px 32px -16px rgba(2,32,71,.18)}
+.chk .no{font-size:13px;font-weight:700;color:var(--g400)}
+.chk h3{font-size:19px;font-weight:700;letter-spacing:-.02em;margin:10px 0 8px}
+.chk p{font-size:14.5px;color:var(--g600);line-height:1.55}
+
+/* ===== demo ===== */
+.demo{background:#fff;border-radius:var(--r-xl);padding:40px;box-shadow:0 0 0 1px var(--g200);max-width:880px;margin:0 auto}
+.demo-head{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:28px}
+.sample{font-size:13px;font-weight:600;color:var(--g600);background:var(--g100);padding:6px 12px;border-radius:8px}
+.seg{display:inline-flex;background:var(--g100);border-radius:14px;padding:4px;gap:2px}
+.seg button{border:0;background:transparent;padding:10px 18px;border-radius:10px;font-size:15px;font-weight:600;color:var(--g600);cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
+.seg button[aria-selected=true]{background:#fff;color:var(--g900);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:28px}
+.kpi{background:var(--g50);border-radius:var(--r-m);padding:20px}
+.kpi .l{font-size:14px;color:var(--g600);font-weight:500}
+.kpi .v{font-size:26px;font-weight:700;letter-spacing:-.03em;margin-top:4px}
+.kpi:nth-child(4) .v{color:var(--bad)}
+.cov{display:grid;grid-template-columns:1fr 1fr;gap:4px 32px}
+.cv{padding:16px 0;border-bottom:1px solid var(--g100)}
+.cv .hd{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:16px}
+.bar{position:relative;height:10px;background:var(--g100);border-radius:9px;margin:12px 0 8px}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;transition:width 1s var(--ease)}
+.bar b{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--g800);border-radius:2px}
+.sub{display:flex;justify-content:space-between;font-size:13px;color:var(--g500);font-weight:500}
+.srow{display:flex;gap:8px}
+.srow input{flex:1;min-width:0;background:var(--g100);border:2px solid transparent;border-radius:var(--r-m);padding:15px 18px;font-size:17px;outline:none;transition:border-color .15s,background .15s}
+.srow input:focus{border-color:var(--blue);background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 24px}
+.chip{border:0;background:var(--g100);color:var(--g700);font-weight:600;font-size:14px;padding:8px 14px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s}
+.chip:hover{background:var(--blue-l);color:var(--blue-d)}
+.res{background:var(--g50);border-radius:var(--r-l);padding:28px;min-height:120px}
+.res h4{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.res .sum{margin-top:6px;font-size:15px;color:var(--g700)}
+.res .sum b{color:var(--blue)}
+.res ul{list-style:none;margin-top:18px;background:#fff;border-radius:var(--r-m);padding:4px 20px}
+.res li{display:flex;justify-content:space-between;gap:12px;padding:14px 0;font-size:15px;font-weight:500}
+.res li + li{border-top:1px solid var(--g100)}
+.res li .num{font-weight:700}
+.miss{margin-top:10px;font-size:14.5px;font-weight:600;color:#D22030;background:#FFEEEE;padding:12px 16px;border-radius:12px}
+.muted{color:var(--g500)}
+.small{font-size:14px}
+.tw{overflow-x:auto}
+table.ct{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
+.ct th{font-size:13px;color:var(--g500);font-weight:600;text-align:left;padding:0 12px 12px}
+.ct td{padding:16px 12px;border-top:1px solid var(--g100);font-weight:500}
+.ct .r{text-align:right}
+.ct tr.tot td{font-weight:700;border-top:2px solid var(--g200)}
+.demo-note{margin-top:24px;font-size:13px;color:var(--g500);text-align:center}
+
+/* ===== articles ===== */
+.articles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.art{display:flex;flex-direction:column;background:#fff;border-radius:var(--r-l);padding:32px 28px;transition:transform .25s var(--ease),box-shadow .25s}
+.art:hover{transform:translateY(-4px);box-shadow:0 16px 32px -16px rgba(2,32,71,.18)}
+.art .tg{align-self:flex-start;font-size:13px;font-weight:600;color:var(--blue-d);background:var(--blue-l);padding:4px 10px;border-radius:8px}
+.art h3{font-size:20px;font-weight:700;letter-spacing:-.025em;line-height:1.42;margin:18px 0 10px}
+.art p{font-size:15px;color:var(--g600);flex:1}
+.art .go{margin-top:24px;font-size:15px;font-weight:600;color:var(--g500);display:flex;align-items:center;gap:4px}
+.art:hover .go{color:var(--blue)}
+.more{text-align:center;margin-top:40px}
+
+/* ===== apply ===== */
+.apply{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:start}
+.apply .side{position:sticky;top:100px}
+.apply .side .h-l{margin-bottom:20px}
+.apply ul.pts{list-style:none;margin-top:36px;display:grid;gap:14px}
+.apply ul.pts li{display:flex;gap:14px;align-items:flex-start;font-size:16px;color:var(--g700);font-weight:500}
+.apply ul.pts li svg{flex:none;width:22px;height:22px;color:var(--blue);margin-top:2px}
+.f{background:#fff;border-radius:var(--r-xl);padding:40px;box-shadow:0 0 0 1px var(--g200);display:grid;gap:24px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fld{display:grid;gap:8px;border:0;min-width:0}
+.fld > label,.fld legend{font-size:15px;font-weight:600;color:var(--g700);padding:0}
+.fld legend{margin-bottom:10px}
+.fld input,.fld select{width:100%;background:var(--g100);border:2px solid transparent;border-radius:var(--r-s);padding:14px 16px;font-size:17px;outline:none;transition:border-color .15s,background .15s;appearance:none;-webkit-appearance:none}
+.fld select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%238B95A1' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:44px}
+.fld input:focus,.fld select:focus{border-color:var(--blue);background-color:#fff}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative;cursor:pointer}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts span{display:inline-block;padding:10px 16px;border-radius:999px;background:var(--g100);font-size:15px;font-weight:600;color:var(--g700);transition:background .15s,color .15s,box-shadow .15s}
+.opts input:checked + span{background:var(--blue-l);color:var(--blue-d);box-shadow:inset 0 0 0 2px var(--blue)}
+.opts input:focus-visible + span{outline:2px solid var(--blue);outline-offset:2px}
+.consents{background:var(--g50);border-radius:var(--r-m);padding:8px 20px}
+.consent{padding:14px 0}
+.consent + .consent{border-top:1px solid var(--g200)}
+.ch{display:flex;align-items:center;gap:12px}
+.ch input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;border-radius:50%;background:var(--g300) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center no-repeat;cursor:pointer;transition:background-color .15s}
+.ch input:checked{background-color:var(--blue)}
+.ch input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.ch label{font-size:16px;font-weight:600;cursor:pointer;flex:1}
+.consent.all .ch label{font-size:17px;font-weight:700}
+.req{font-size:13px;font-weight:600;color:var(--blue)}
+.optl{font-size:13px;font-weight:600;color:var(--g500)}
+details{margin:10px 0 0 36px}
+summary{font-size:14px;color:var(--g500);cursor:pointer;font-weight:500;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:" ›";display:inline-block;transition:transform .2s}
+details[open] summary::after{transform:rotate(90deg)}
+details table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13.5px;background:#fff;border-radius:10px;overflow:hidden}
+details th{text-align:left;width:86px;color:var(--g600);font-weight:600;padding:10px 12px;vertical-align:top;background:var(--g100)}
+details td{padding:10px 12px;color:var(--g700)}
+details tr + tr th,details tr + tr td{border-top:1px solid var(--g200)}
+.later{font-size:13.5px;color:var(--g500);line-height:1.6}
+.msg{font-size:15px;font-weight:600;padding:14px 16px;border-radius:12px}
+.msg.err{background:#FFEEEE;color:#D22030}
+.msg.ok{background:var(--blue-l);color:var(--blue-d)}
+.f .submit{width:100%;font-size:18px;padding:18px}
+
+/* ===== closing ===== */
+.closing{background:var(--g900);color:#fff;text-align:center;padding:140px 0;border-radius:var(--r-xl) var(--r-xl) 0 0}
+.closing .lead{color:var(--g400);margin:20px auto 40px;max-width:520px}
+.closing .phone-line{margin-top:28px;font-size:15px;color:var(--g500)}
+.closing .phone-line a{color:#fff;font-weight:600}
+
+/* ===== footer ===== */
+footer{background:var(--g900);color:var(--g500);padding:0 0 120px;font-size:14px}
+footer .wrap{border-top:1px solid #2B323C;padding-top:56px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+footer h3{color:#fff;font-size:15px;font-weight:700;margin-bottom:14px}
+footer p{line-height:1.8}
+footer a{color:var(--g300)}
+footer a:hover{color:#fff}
+.linkbtn{background:none;border:0;color:var(--g300);cursor:pointer;padding:0;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.disc{margin-top:48px;padding-top:28px;border-top:1px solid #2B323C;font-size:13px;line-height:1.75;color:var(--g600);display:grid;gap:6px}
+
+/* ===== dialog ===== */
+dialog{border:0;border-radius:var(--r-l);padding:0;max-width:640px;width:calc(100% - 32px);max-height:86vh;margin:auto;color:var(--g900);box-shadow:0 30px 80px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(0,19,43,.55);backdrop-filter:blur(2px)}
+.dlg{padding:40px 36px;overflow:auto;max-height:86vh}
+.dlg h2{font-size:24px;font-weight:700;letter-spacing:-.025em;margin-bottom:14px;padding-right:72px}
+.dlg h3{font-size:17px;font-weight:700;margin:28px 0 8px}
+.dlg p,.dlg li{font-size:15px;color:var(--g700)}
+.dlg ul{padding-left:20px;display:grid;gap:4px}
+.dlg .close{position:sticky;top:0;float:right;margin:-8px -4px 0 0}
+
+/* ===== mobile bottom CTA ===== */
+.mcta{display:none}
+
+/* ===== responsive ===== */
+@media (max-width:960px){
+  .menu{display:none}
+  .steps{grid-template-columns:1fr 1fr}
+  .checks{grid-template-columns:1fr 1fr}
+  .apply{grid-template-columns:1fr;gap:40px}
+  .apply .side{position:static}
+  .float{display:none}
+}
+@media (max-width:720px){
+  section{padding:96px 0}
+  .stat{padding:110px 0}
+  .wrap{padding:0 20px}
+  .sec-head{margin-bottom:48px;text-align:left}
+  .hero{padding-top:72px;text-align:left}
+  .hero .btns{justify-content:flex-start}
+  .hero .btns .btn{flex:1}
+  .hero .lead{margin-left:0}
+  .stage{height:480px;margin-top:64px}
+  .phone{width:288px}
+  .promise,.articles{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .checks{grid-template-columns:1fr 1fr;gap:8px}
+  .chk{padding:22px 18px}
+  .demo,.f{padding:24px 20px;border-radius:var(--r-l)}
+  .demo-head{flex-direction:column;align-items:stretch}
+  .seg{display:flex}.seg button{flex:1;padding:10px 6px}
+  .kpis{grid-template-columns:1fr 1fr}
+  .cov{grid-template-columns:1fr}
+  .two{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr;gap:28px}
+  .top .btn{display:none}
+  .mcta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(rgba(255,255,255,0),#fff 30%);transition:transform .3s var(--ease)}
+  .mcta .btn{width:100%}
+  .mcta.hide{transform:translateY(110%)}
+  .closing{padding:100px 0}
+}
+</style>
+</head>
+<body>
+
+<div class="testbar"><b>테스트 사이트</b> · 신청 내용은 저장·전송되지 않아요</div>
+
+<header class="top" id="hdr">
+  <div class="wrap">
+    <a class="brand" href="#top" id="top" aria-label="JH파트너 보험연구소 홈">
+      <span class="mark" aria-hidden="true">JH</span>보험연구소
+    </a>
+    <nav class="menu" aria-label="주요 메뉴">
+      <a href="#how">진행 방식</a>
+      <a href="#check">확인 항목</a>
+      <a href="#report">리포트 예시</a>
+      <a href="#lab">보험연구</a>
+    </nav>
+    <a class="btn btn-blue btn-s" href="#apply">무료 보장분석 신청</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="wrap">
+    <div class="badge rv"><i></i>무료 보장분석</div>
+    <h1 class="h-xl rv d1">가입 권유보다 먼저,<br><span class="blue">내 보험부터</span> 정리해요</h1>
+    <p class="lead rv d2">흩어진 보험을 담보별로 모아 무엇이 겹치고 무엇이 비었는지 한 화면에서 보여드려요. 분석은 고객님이 직접 조회하신 자료로만 진행해요.</p>
+    <div class="btns rv d3">
+      <a class="btn btn-blue btn-l" href="#apply">무료 보장분석 신청</a>
+      <a class="btn btn-grey btn-l" href="#report">리포트 예시 보기</a>
+    </div>
+
+    <div class="stage rv" id="stage" aria-hidden="true">
+      <div class="float f1"><span class="s">보강이 필요한 담보</span><b class="num" style="color:var(--bad)">6개</b></div>
+      <div class="float f2"><span class="s">이번 달 보험료</span><b class="num">136,000원</b></div>
+      <div class="phone">
+        <div class="screen">
+          <div class="bar-top"><span>9:41</span><span>보험연구소</span></div>
+          <div class="ttl">김지원님의<br>담보 지도</div>
+          <div class="mcard"><div class="l">가입한 계약</div><div class="v num">4건 · 월 136,000원</div></div>
+          <div class="mcard">
+            <div class="mrow"><span>일반암 진단</span><span class="tag t-mid">보통</span></div>
+            <div class="mtrack"><i style="--w:60%;background:var(--warn)"></i></div>
+            <div class="mrow" style="margin-top:6px"><span>뇌혈관질환 진단</span><span class="tag t-low">부족</span></div>
+            <div class="mtrack"><i style="--w:33%;background:var(--bad)"></i></div>
+            <div class="mrow" style="margin-top:6px"><span>질병수술</span><span class="tag t-ok">적절</span></div>
+            <div class="mtrack"><i style="--w:100%;background:var(--ok)"></i></div>
+            <div class="mrow" style="margin-top:6px"><span>입원의료비(실손)</span><span class="tag t-ok">적절</span></div>
+            <div class="mtrack"><i style="--w:100%;background:var(--ok)"></i></div>
+            <div class="mrow" style="margin-top:6px"><span>치매·간병</span><span class="tag t-low">없음</span></div>
+            <div class="mtrack"><i style="--w:3%;background:var(--bad)"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROMISE ===== -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker rv">보험연구소의 약속</div>
+      <h2 class="h-l rv d1">내 정보는<br>내가 지켜요</h2>
+    </div>
+    <div class="promise">
+      <div class="pcard rv">
+        <div class="ico b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg></div>
+        <h3>대신 조회하지 않아요</h3>
+        <p>보험 정보는 고객님이 본인인증 후 직접 조회해 제출해요.</p>
+      </div>
+      <div class="pcard rv d1">
+        <div class="ico gr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m8.8 12 2.2 2.2 4.4-4.4"/></svg></div>
+        <h3>동의한 범위에서만 써요</h3>
+        <p>보장분석과 상담 목적 외에는 이용하지 않아요.</p>
+      </div>
+      <div class="pcard rv d2">
+        <div class="ico o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9.5 7V4.5h5V7"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v5M14 11v5"/></svg></div>
+        <h3>언제든 삭제할 수 있어요</h3>
+        <p>동의를 철회하시면 제출 자료와 리포트를 바로 파기해요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOW ===== -->
+<section id="how" class="bg-g">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker rv">진행 방식</div>
+      <h2 class="h-l rv d1">신청부터 상담까지<br>딱 4단계면 돼요</h2>
+      <p class="lead rv d2">보험 정보를 조회하는 단계는 고객님이 직접 하세요.</p>
+    </div>
+    <div class="steps">
+      <div class="step rv"><span class="n">01</span><span class="who me">고객님</span><h3>상담 신청·동의</h3><p>연락처와 관심 분야를 남기고 개인정보 수집·이용에 동의해요.</p></div>
+      <div class="step rv d1"><span class="n">02</span><span class="who me">고객님</span><h3>보험 정보 직접 조회</h3><p>한국신용정보원 '내보험다보여'에서 본인인증 후 조회서를 내려받아 제출해요. 보험증권도 돼요.</p></div>
+      <div class="step rv d2"><span class="n">03</span><span class="who">보험연구소</span><h3>담보 지도 리포트</h3><p>계약을 담보별로 모아 중복·공백·만기를 정리한 전용 리포트를 드려요.</p></div>
+      <div class="step rv d3"><span class="n">04</span><span class="who">함께</span><h3>유지·정리 방향 상담</h3><p>유지할 것과 조정할 것을 나눠 설명드려요. 가입을 강요하지 않아요.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STAT ===== -->
+<section class="stat">
+  <div class="wrap">
+    <div class="big num rv">8<small>가지</small></div>
+    <h2 class="h-l rv d1">보장을 한 화면에서<br>확인해요</h2>
+    <p class="lead rv d2" style="margin-top:20px">담보마다 어느 계약에서 얼마를 받는지, 언제 끝나는지 보여드려요.</p>
+  </div>
+</section>
+
+<!-- ===== CHECK ===== -->
+<section id="check" class="bg-g">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker rv">확인 항목</div>
+      <h2 class="h-l rv d1">리포트에서<br>이런 걸 확인해요</h2>
+    </div>
+    <div class="checks">
+      <div class="chk rv"><span class="no">01</span><h3>사망·후유장해</h3><p>상해·질병 사망보장과 장해 보장 범위(3% 이상인지, 80% 이상만인지)</p></div>
+      <div class="chk rv d1"><span class="no">02</span><h3>암</h3><p>일반암·유사암·고액암 진단비, 항암치료비, 암 수술비</p></div>
+      <div class="chk rv d2"><span class="no">03</span><h3>뇌·심장</h3><p>뇌혈관·뇌졸중·허혈성심장·급성심근경색 진단비와 수술비</p></div>
+      <div class="chk rv d3"><span class="no">04</span><h3>수술·입원</h3><p>질병·상해 수술비, 종수술, 입원일당과 중환자실</p></div>
+      <div class="chk rv"><span class="no">05</span><h3>실손의료비</h3><p>가입 여부, 입원·통원 한도, 다음 갱신 시점</p></div>
+      <div class="chk rv d1"><span class="no">06</span><h3>간병·치매</h3><p>장기간병·치매 진단비 유무와 노후 보장 공백</p></div>
+      <div class="chk rv d2"><span class="no">07</span><h3>운전자·배상</h3><p>교통사고처리지원금 중복, 변호사비용, 일상생활배상</p></div>
+      <div class="chk rv d3"><span class="no">08</span><h3>보험료·일정</h3><p>낸 금액과 남은 금액, 완납·만기·갱신 일정</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== REPORT DEMO ===== -->
+<section id="report">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker rv">리포트 예시</div>
+      <h2 class="h-l rv d1">직접 눌러보세요</h2>
+      <p class="lead rv d2">실제 리포트와 같은 방식으로 동작하는 예시예요. 질병코드나 질병명으로 검색해 보세요.</p>
+    </div>
+    <div class="demo rv">
+      <div class="demo-head">
+        <div class="seg" role="tablist" id="dtabs">
+          <button type="button" role="tab" data-p="map" aria-selected="true">담보 지도</button>
+          <button type="button" role="tab" data-p="search" aria-selected="false">보장 검색</button>
+          <button type="button" role="tab" data-p="contracts" aria-selected="false">계약 현황</button>
+        </div>
+        <span class="sample">가상 데이터 · 예시 고객(42세)</span>
+      </div>
+
+      <div class="panel" id="p-map" role="tabpanel">
+        <div class="kpis" id="dKpis"></div>
+        <div class="cov" id="dCov"></div>
+      </div>
+
+      <div class="panel" id="p-search" role="tabpanel" hidden>
+        <form class="srow" id="dForm" role="search">
+          <label for="dq" class="sr">질병코드 또는 질병명</label>
+          <input id="dq" type="search" placeholder="질병코드(I63) 또는 질병명(위암)" autocomplete="off">
+          <button class="btn btn-blue btn-l" type="submit" style="padding:0 24px">검색</button>
+        </form>
+        <div class="chips" id="dChips"></div>
+        <div class="res" id="dRes"><p class="muted small">검색어를 넣거나 위 예시를 눌러 보세요.</p></div>
+      </div>
+
+      <div class="panel" id="p-contracts" role="tabpanel" hidden>
+        <div class="tw">
+          <table class="ct" id="dTable">
+            <thead><tr><th>계약</th><th class="r">월 보험료</th><th class="r">낸 금액</th><th class="r">남은 금액</th><th>완납</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <p class="demo-note">실제 고객 정보가 아니에요. 권장금액은 예시 기준이며, 실제 지급 여부와 금액은 각 보험의 약관을 따라요.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LAB ===== -->
+<section id="lab" class="bg-g">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker rv">보험연구</div>
+      <h2 class="h-l rv d1">자주 받는 질문,<br>쉽게 풀어드려요</h2>
+    </div>
+    <div class="articles">
+      <a class="art rv" href="https://blog.naver.com/jh_partner" target="_blank" rel="noopener"><span class="tg">실손의료비</span><h3>내 실손은 몇 세대일까? 가입 시기로 확인하는 법</h3><p>가입 연도에 따라 달라지는 자기부담금과 갱신 주기를 정리해요.</p><span class="go">읽어보기 ›</span></a>
+      <a class="art rv d1" href="https://blog.naver.com/jh_partner" target="_blank" rel="noopener"><span class="tg">뇌·심장</span><h3>뇌졸중과 뇌혈관질환 진단비, 무엇이 다른가</h3><p>질병코드 범위에 따라 받는 담보가 달라지는 이유를 설명해요.</p><span class="go">읽어보기 ›</span></a>
+      <a class="art rv d2" href="https://blog.naver.com/jh_partner" target="_blank" rel="noopener"><span class="tg">운전자보험</span><h3>운전자보험 두 개, 두 배로 받을 수 있을까</h3><p>실손형 담보인 교통사고처리지원금의 비례보상 구조를 다뤄요.</p><span class="go">읽어보기 ›</span></a>
+    </div>
+    <div class="more rv"><a class="btn btn-white btn-l" href="https://blog.naver.com/jh_partner" target="_blank" rel="noopener">블로그에서 전체 글 보기</a></div>
+  </div>
+</section>
+
+<!-- ===== APPLY ===== -->
+<section id="apply">
+  <div class="wrap apply">
+    <div class="side">
+      <div class="kicker rv">무료 보장분석 신청</div>
+      <h2 class="h-l rv d1">연락처만<br>남겨주세요</h2>
+      <p class="lead rv d2">담당자가 연락드려 진행 방법을 안내해요. 이 단계에서는 연락에 필요한 정보만 받아요.</p>
+      <ul class="pts rv d3">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>보험 정보는 다음 단계에서 고객님이 직접 조회해 제출해요.</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>보험 정보 제출 때 건강 관련 정보 처리와 국외 보관에 대해 별도로 동의를 받아요.</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>분석은 무료이며, 결과에 따라 가입을 강요하지 않아요.</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>동의는 언제든 철회할 수 있고, 철회하면 정보를 지체 없이 파기해요.</li>
+      </ul>
+    </div>
+
+    <form class="f rv d1" id="applyForm" novalidate>
+      <div class="two">
+        <div class="fld"><label for="fName">성함</label><input id="fName" name="name" autocomplete="name" placeholder="홍길동" required></div>
+        <div class="fld"><label for="fPhone">연락처</label><input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required></div>
+      </div>
+      <div class="two">
+        <div class="fld"><label for="fYear">출생연도</label><select id="fYear" name="year" required></select></div>
+        <div class="fld"><label for="fRegion">거주 지역</label>
+          <select id="fRegion" name="region" required>
+            <option value="">선택</option><option>광주</option><option>목포·무안</option><option>화순</option><option>순천</option><option>부산</option><option>제주</option><option>그 외 지역</option>
+          </select>
+        </div>
+      </div>
+      <fieldset class="fld">
+        <legend>관심 분야 <span class="muted" style="font-weight:500">· 여러 개 선택</span></legend>
+        <div class="opts">
+          <label><input type="checkbox" name="topic" value="전체 보장분석" checked><span>전체 보장분석</span></label>
+          <label><input type="checkbox" name="topic" value="암"><span>암</span></label>
+          <label><input type="checkbox" name="topic" value="뇌·심장"><span>뇌·심장</span></label>
+          <label><input type="checkbox" name="topic" value="실손"><span>실손</span></label>
+          <label><input type="checkbox" name="topic" value="간병·치매"><span>간병·치매</span></label>
+          <label><input type="checkbox" name="topic" value="보험료 점검"><span>보험료 점검</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="fld">
+        <legend>연락 방법</legend>
+        <div class="opts">
+          <label><input type="radio" name="contact" value="전화" checked><span>전화</span></label>
+          <label><input type="radio" name="contact" value="문자"><span>문자</span></label>
+          <label><input type="radio" name="contact" value="카카오톡"><span>카카오톡</span></label>
+        </div>
+      </fieldset>
+
+      <div class="consents">
+        <div class="consent all"><div class="ch"><input type="checkbox" id="cAll"><label for="cAll">아래 내용에 모두 동의해요</label></div></div>
+        <div class="consent">
+          <div class="ch"><input type="checkbox" id="c1" class="cItem" required><label for="c1">개인정보 수집·이용 동의</label><span class="req">필수</span></div>
+          <details><summary>내용 보기</summary>
+            <table><tbody>
+              <tr><th>수집 목적</th><td>보장분석 상담 신청 접수, 상담 일정 안내 및 연락</td></tr>
+              <tr><th>수집 항목</th><td>성함, 연락처, 출생연도, 거주 지역, 관심 분야, 연락 방법</td></tr>
+              <tr><th>보유 기간</th><td>상담 종료 후 1년 또는 동의 철회 시까지 (철회 시 지체 없이 파기)</td></tr>
+              <tr><th>거부 권리</th><td>동의를 거부할 수 있으며, 거부 시 상담 신청이 접수되지 않습니다.</td></tr>
+            </tbody></table>
+          </details>
+        </div>
+        <div class="consent">
+          <div class="ch"><input type="checkbox" id="c2" class="cItem"><label for="c2">보험·재무 정보 안내 수신 동의</label><span class="optl">선택</span></div>
+          <details><summary>내용 보기</summary>
+            <table><tbody>
+              <tr><th>이용 목적</th><td>보험 제도 변경, 갱신·만기 일정, 보험연구 콘텐츠 안내</td></tr>
+              <tr><th>이용 항목</th><td>성함, 연락처</td></tr>
+              <tr><th>보유 기간</th><td>동의 철회 시까지</td></tr>
+              <tr><th>거부 권리</th><td>거부하셔도 보장분석 상담은 그대로 받으실 수 있습니다.</td></tr>
+            </tbody></table>
+          </details>
+        </div>
+      </div>
+      <p class="later">보험 정보(계약·담보·질병 관련 정보) 제출 단계에서 민감정보 처리와 국외 보관(클라우드)에 대해 따로 동의를 받아요.</p>
+      <div id="formMsg" aria-live="polite"></div>
+      <button class="btn btn-blue btn-l submit" type="submit">무료 보장분석 신청하기</button>
+    </form>
+  </div>
+</section>
+
+<!-- ===== CLOSING ===== -->
+<section class="closing">
+  <div class="wrap">
+    <h2 class="h-l rv">보험 정리,<br>이제 쉽게 시작해요</h2>
+    <p class="lead rv d1">가입 권유 없이, 지금 가진 보험부터 함께 살펴봐요.</p>
+    <a class="btn btn-blue btn-l rv d2" href="#apply">무료 보장분석 신청</a>
+    <p class="phone-line rv d3">전화 상담 <a href="tel:1833-3019">1833-3019</a> · <a href="https://open.kakao.com/me/jh_partner" target="_blank" rel="noopener">카카오톡 문의</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <h3>JH파트너 보험연구소</h3>
+        <p>삼성화재금융서비스(주) 중앙 JH파트너총괄</p>
+        <p>총괄대표 양지호 · 보험 경력 20년</p>
+        <p>운영 지역: 목포·무안·화순·광주·순천·부산·제주 (그 외 지역 별도 문의)</p>
+      </div>
+      <div>
+        <h3>상담 문의</h3>
+        <p>대표번호 <a href="tel:1833-3019">1833-3019</a></p>
+        <p>카카오톡 <a href="https://open.kakao.com/me/jh_partner" target="_blank" rel="noopener">open.kakao.com/me/jh_partner</a></p>
+        <p>블로그 <a href="https://blog.naver.com/jh_partner" target="_blank" rel="noopener">blog.naver.com/jh_partner</a></p>
+      </div>
+      <div>
+        <h3>고객 권리</h3>
+        <p><button type="button" class="linkbtn" id="openPolicy">개인정보처리방침</button></p>
+        <p>동의 철회·삭제 요청: 대표번호 또는 카카오톡</p>
+      </div>
+    </div>
+    <div class="disc">
+      <p>본 사이트는 보장분석 상담 안내를 위한 테스트 버전입니다. 정식 게시 전 광고심의를 거쳐 심의필 번호를 표기합니다. (심의필 번호: 심의 후 기재)</p>
+      <p>보장분석 결과는 증권·조회서 요약을 바탕으로 한 참고 자료이며, 실제 보험금 지급 여부와 금액은 각 보험사 약관에 따릅니다.</p>
+      <p>보험계약 체결 전 상품설명서와 약관을 반드시 읽어보시기 바랍니다. 기존 계약을 해지하고 새 계약을 체결하면 보험인수가 거절되거나 보험료가 오르는 등 불이익이 생길 수 있습니다.</p>
+      <p>© 2026 JH파트너</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mcta" id="mcta"><a class="btn btn-blue btn-l" href="#apply">무료 보장분석 신청</a></div>
+
+<dialog id="policy" aria-labelledby="policyTitle">
+  <div class="dlg">
+    <button type="button" class="btn btn-grey btn-s close" id="closePolicy">닫기</button>
+    <h2 id="policyTitle">개인정보처리방침 (초안)</h2>
+    <p>JH파트너(이하 "연구소")는 「개인정보 보호법」에 따라 고객님의 개인정보를 보호하고 관련 고충을 신속하게 처리하기 위해 다음과 같이 처리방침을 둡니다. 정식 게시 전 준법감시 검토를 거쳐 확정합니다.</p>
+    <h3>1. 처리 목적</h3>
+    <ul><li>보장분석 상담 신청 접수와 연락</li><li>고객님이 제출한 보험 정보를 바탕으로 한 담보 지도 리포트 제공</li><li>(선택 동의 시) 보험 제도·갱신 일정 안내</li></ul>
+    <h3>2. 처리 항목과 보유 기간</h3>
+    <ul><li>상담 신청: 성함, 연락처, 출생연도, 거주 지역, 관심 분야 · 상담 종료 후 1년 또는 철회 시까지</li><li>보장분석: 보험계약·담보 정보, 질병 관련 정보(별도 동의) · 서비스 이용 기간 또는 철회 시까지</li><li>접속기록: 관련 법령에 따른 기간</li></ul>
+    <h3>3. 국외 이전(클라우드 보관)</h3>
+    <p>사이트 운영과 데이터 보관을 위해 해외 클라우드 서비스를 이용할 수 있습니다. 이전받는 자, 국가, 항목, 시기·방법, 보유 기간은 정식 게시 때 이곳에 기재합니다. (예: Cloudflare, Inc. · 미국)</p>
+    <h3>4. 제3자 제공</h3>
+    <p>고객님의 동의 없이 개인정보를 제3자에게 제공하지 않습니다.</p>
+    <h3>5. 파기</h3>
+    <p>보유 기간이 끝나거나 동의를 철회하시면 지체 없이 복구할 수 없는 방법으로 파기합니다.</p>
+    <h3>6. 고객님의 권리</h3>
+    <p>언제든 개인정보 열람·정정·삭제·처리정지와 동의 철회를 요청하실 수 있습니다. 대표번호 또는 카카오톡으로 요청하시면 지체 없이 처리합니다.</p>
+    <h3>7. 개인정보 보호책임자</h3>
+    <p>성명: (지정 후 기재) · 연락처: 1833-3019</p>
+    <h3>8. 안전성 확보 조치</h3>
+    <p>접근 권한 최소화, 고객별 열람 인증, 민감정보 암호화 저장, 접속기록 보관을 시행합니다.</p>
+  </div>
+</dialog>
+
+<script>
+// ===== 공통 =====
+const $ = s => document.querySelector(s);
+const el = (t,c,x) => { const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; };
+const man = a => a>=10000 ? (Math.floor(a/10000)+'억'+(a%10000?' '+(a%10000).toLocaleString('ko-KR')+'만':'')) : a.toLocaleString('ko-KR')+'만';
+const won = n => n.toLocaleString('ko-KR')+'원';
+
+// ===== 스크롤 리빌 =====
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }),{threshold:.15,rootMargin:'0px 0px -40px 0px'}) : null;
+document.querySelectorAll('.rv').forEach(n=> io ? io.observe(n) : n.classList.add('in'));
+
+// 헤더 그림자 · 모바일 하단 CTA (신청 영역에서는 숨김)
+const hdr=$('#hdr'), mcta=$('#mcta'), applySec=$('#apply');
+const onScroll=()=>{
+  hdr.classList.toggle('scrolled', scrollY>8);
+  const r=applySec.getBoundingClientRect();
+  mcta.classList.toggle('hide', scrollY<200 || (r.top<innerHeight && r.bottom>0));
+};
+addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+// ===== 리포트 예시 (가상 데이터) =====
+const SAMPLE_CONTRACTS = [
+  {id:'A', ins:'A손해보험', name:'건강보험 (예시)', start:'2016-04-10', payMonths:240, monthly:62000},
+  {id:'B', ins:'B생명', name:'수술비보험 (예시)', start:'2021-09-01', payMonths:240, monthly:38000},
+  {id:'C', ins:'C손해보험', name:'운전자보험 (예시)', start:'2019-02-15', payMonths:240, monthly:12000},
+  {id:'D', ins:'D손해보험', name:'실손의료비 (예시)', start:'2014-06-20', payMonths:180, monthly:24000}
+];
+const SAMPLE_ITEMS = [
+  {g:'일반암 진단',c:'A',n:'암진단비',a:3000},
+  {g:'유사암 진단',c:'A',n:'유사암진단비',a:600},
+  {g:'뇌혈관질환 진단',c:'A',n:'뇌혈관질환진단비',a:1000},
+  {g:'허혈성심장 진단',c:'A',n:'허혈성심장질환진단비',a:1000},
+  {g:'질병사망',c:'A',n:'질병사망',a:5000},
+  {g:'상해사망',c:'A',n:'상해사망',a:10000},
+  {g:'질병수술',c:'B',n:'질병수술비',a:100},
+  {g:'상해수술',c:'B',n:'상해수술비',a:100},
+  {g:'항암치료',c:'B',n:'항암방사선약물치료비',a:2000},
+  {g:'교통사고처리지원금',c:'C',n:'교통사고처리지원금',a:20000},
+  {g:'변호사선임비용',c:'C',n:'변호사선임비용',a:2000},
+  {g:'입원의료비(실손)',c:'D',n:'질병·상해 입원의료비',a:5000},
+  {g:'치매·간병',c:null,n:'',a:0}
+];
+const SAMPLE_REC = {'일반암 진단':5000,'뇌혈관질환 진단':3000,'허혈성심장 진단':3000,'질병사망':10000,'질병수술':100,'항암치료':3000,'입원의료비(실손)':5000,'치매·간병':3000};
+const TODAY = new Date(2026,10,20);
+
+function groups(){
+  const m=new Map(); SAMPLE_ITEMS.forEach(i=>{ if(!m.has(i.g)) m.set(i.g,0); m.set(i.g,m.get(i.g)+i.a); });
+  return [...m.entries()].map(([g,t])=>{ const r=SAMPLE_REC[g]; let s='ok'; if(r!=null){ s = t===0?'low': t<r*0.5?'low': t<r?'mid':'ok'; } return {g,t,r,s}; });
+}
+function renderMap(){
+  const gs=groups().filter(x=>x.r!=null);
+  const monthly=SAMPLE_CONTRACTS.reduce((s,c)=>s+c.monthly,0);
+  const k=$('#dKpis'); k.replaceChildren();
+  [['월 보험료',won(monthly)],['계약',SAMPLE_CONTRACTS.length+'건'],['적절한 담보',gs.filter(x=>x.s==='ok').length+'개'],['보강 필요',gs.filter(x=>x.s!=='ok').length+'개']].forEach(([l,v])=>{ const d=el('div','kpi'); d.append(el('div','l',l), el('div','v num',v)); k.append(d); });
+  const c=$('#dCov'); c.replaceChildren();
+  const lab={ok:'적절',mid:'보통',low:'부족'};
+  gs.forEach(x=>{
+    const d=el('div','cv'); const hd=el('div','hd'); hd.append(el('span',null,x.g), el('span','tag t-'+x.s, x.t===0?'없음':lab[x.s])); d.append(hd);
+    const max=Math.max(x.r,x.t)*1.1; const bar=el('div','bar'); const f=el('i'); f.style.width='0%'; f.dataset.w=(x.t/max*100)+'%'; f.style.background= x.s==='ok'?'var(--ok)':x.s==='mid'?'var(--warn)':'var(--bad)';
+    const rb=el('b'); rb.style.left=(x.r/max*100)+'%'; rb.title='권장'; bar.append(f,rb); d.append(bar);
+    const sub=el('div','sub num'); sub.append(el('span',null,'가입 '+(x.t?man(x.t):'0원')), el('span',null,'권장 '+man(x.r))); d.append(sub);
+    c.append(d);
+  });
+  // 막대가 화면에 들어올 때 채우기
+  const fill=()=>c.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w);
+  if(io){ const o=new IntersectionObserver(es=>{ if(es[0].isIntersecting){ fill(); o.disconnect(); } },{threshold:.2}); o.observe(c); } else fill();
+}
+function renderTable(){
+  const tb=$('#dTable tbody'); tb.replaceChildren(); let P=0,R=0;
+  SAMPLE_CONTRACTS.forEach(c=>{
+    const st=new Date(c.start); const paid=Math.min(c.payMonths,(TODAY.getFullYear()-st.getFullYear())*12+(TODAY.getMonth()-st.getMonth())+(TODAY.getDate()>=st.getDate()?1:0));
+    const end=new Date(st); end.setMonth(end.getMonth()+c.payMonths-1);
+    P+=paid*c.monthly; R+=(c.payMonths-paid)*c.monthly;
+    const tr=el('tr'); const nm=el('td'); nm.append(el('div','small muted',c.ins), el('div',null,c.name));
+    tr.append(nm, el('td','r num',won(c.monthly)), el('td','r num',won(paid*c.monthly)), el('td','r num',paid>=c.payMonths?'완납':won((c.payMonths-paid)*c.monthly)), el('td','num small',end.getFullYear()+'.'+String(end.getMonth()+1).padStart(2,'0')));
+    tb.append(tr);
+  });
+  const tr=el('tr','tot'); tr.append(el('td',null,'합계'), el('td'), el('td','r num',won(P)), el('td','r num',won(R)), el('td')); tb.append(tr);
+}
+
+// 질병코드 검색 (예시용 간이 규칙, KCD 기준)
+const KW=[['위암','C16'],['유방암','C50'],['갑상선암','C73'],['폐암','C34'],['대장암','C18'],['뇌경색','I63'],['뇌출혈','I61'],['협심증','I20'],['심근경색','I21'],['디스크','M51.1'],['골절','S82'],['치매','F03'],['백내장','H25']];
+const NAMES={C16:'위의 악성신생물(위암)',C50:'유방의 악성신생물',C73:'갑상선의 악성신생물',C34:'기관지 및 폐의 악성신생물',C18:'결장의 악성신생물',I63:'뇌경색증',I61:'뇌내출혈',I20:'협심증',I21:'급성 심근경색증',M51:'기타 추간판장애',S82:'아래다리의 골절',F03:'상세불명의 치매',H25:'노년성 백내장'};
+const inR=(c,a,b)=>c.slice(0,a.length)>=a && c.slice(0,b.length)<=b;
+const pick = n => SAMPLE_ITEMS.filter(i=>i.n===n);
+function lookup(code){
+  const rows=[], miss=[]; const add=(label,items,ratio=1)=>items.forEach(i=>rows.push([label+' · '+i.n, i.a*ratio]));
+  const injury=inR(code,'S00','T98');
+  const similar=['C73','C44'].some(p=>code.startsWith(p)) || inR(code,'D00','D09');
+  if(inR(code,'C00','C97') && !similar){ add('진단',pick('암진단비')); add('치료',pick('항암방사선약물치료비')); miss.push('표적항암 치료비 담보가 없습니다.'); }
+  if(similar) add('진단',pick('유사암진단비'));
+  if(inR(code,'I60','I69')){ add('진단',pick('뇌혈관질환진단비')); miss.push('뇌혈관질환 수술비 담보가 없습니다.'); }
+  if(inR(code,'I20','I25')){ add('진단',pick('허혈성심장질환진단비')); miss.push('심장 수술비 담보가 없습니다.'); }
+  if(inR(code,'F00','F03') || code.startsWith('G30')) miss.push('치매 진단비·간병 담보가 없습니다.');
+  if(injury) add('수술',pick('상해수술비')); else add('수술',pick('질병수술비'));
+  add('입원',pick('질병·상해 입원의료비'));
+  return {rows,miss};
+}
+function search(q){
+  const box=$('#dRes'); box.replaceChildren(); let raw=q.trim(); if(!raw){ box.append(el('p','muted small','검색어를 넣어 주세요.')); return; }
+  let code=raw.toUpperCase().replace(/[\s.]/g,'');
+  if(!/^[A-Z]\d{2}\d{0,2}$/.test(code)){ const k=KW.find(([w])=>raw.replace(/\s/g,'').includes(w)); if(!k){ box.append(el('p','muted small','예시에서는 주요 질병만 검색돼요. 질병코드(예: I63)로 검색해 보세요.')); return; } code=k[1].replace('.',''); }
+  const {rows,miss}=lookup(code);
+  const nm=NAMES[code.slice(0,3)]||'질병코드 '+code.slice(0,3);
+  box.append(el('h4',null,(code.length>3?code.slice(0,3)+'.'+code.slice(3):code)+' '+nm));
+  const lump=rows.filter(r=>!r[0].startsWith('입원')).reduce((s,r)=>s+r[1],0);
+  if(lump){ const p=el('p','sum'); p.append('진단·치료·수술 시 정액 보장 최대 '); p.append(el('b','num',man(lump))); box.append(p); }
+  const ul=el('ul'); rows.forEach(([l,a])=>{ const li=el('li'); li.append(el('span',null,l), el('span','num',l.startsWith('입원')?'실손 한도 '+man(a):man(a))); ul.append(li); }); box.append(ul);
+  miss.forEach(m=>box.append(el('p','miss','없음 · '+m)));
+}
+['I63','위암','C73','I21.9','S82','치매'].forEach(q=>{ const b=el('button','chip',q); b.type='button'; b.addEventListener('click',()=>{ $('#dq').value=q; search(q); }); $('#dChips').append(b); });
+$('#dForm').addEventListener('submit',e=>{ e.preventDefault(); search($('#dq').value); });
+document.querySelectorAll('#dtabs button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#dtabs button').forEach(x=>x.setAttribute('aria-selected', x===b?'true':'false'));
+  ['map','search','contracts'].forEach(p=>$('#p-'+p).hidden = p!==b.dataset.p);
+}));
+renderMap(); renderTable();
+
+// ===== 신청 폼 =====
+const ySel=$('#fYear'); ySel.append(new Option('선택',''));
+for(let y=2008;y>=1940;y--) ySel.append(new Option(y+'년',String(y)));
+const items=[...document.querySelectorAll('.cItem')];
+$('#cAll').addEventListener('change',e=>items.forEach(i=>i.checked=e.target.checked));
+items.forEach(i=>i.addEventListener('change',()=>{ $('#cAll').checked=items.every(x=>x.checked); }));
+$('#applyForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const box=$('#formMsg'); box.replaceChildren();
+  const miss=[];
+  if(!$('#fName').value.trim()) miss.push('성함');
+  if(!/^0\d{1,2}-?\d{3,4}-?\d{4}$/.test($('#fPhone').value.trim())) miss.push('연락처(예: 010-1234-5678)');
+  if(!ySel.value) miss.push('출생연도');
+  if(!$('#fRegion').value) miss.push('거주 지역');
+  if(!$('#c1').checked) miss.push('개인정보 수집·이용 동의(필수)');
+  if(miss.length){ box.append(el('p','msg err','다음 항목을 확인해 주세요: '+miss.join(', '))); return; }
+  box.append(el('p','msg ok','테스트 사이트라 신청이 접수되지는 않았어요. 정식 사이트에서는 이 단계에서 신청이 저장되고 담당자에게 알림이 가요.'));
+});
+
+// ===== 처리방침 =====
+const dlg=$('#policy');
+$('#openPolicy').addEventListener('click',()=>{ try{ dlg.showModal(); }catch(e){ dlg.setAttribute('open',''); } });
+$('#closePolicy').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{ if(e.target===dlg) dlg.close(); });
+</script>
+</body>
+</html>
